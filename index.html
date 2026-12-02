@@ -91,9 +91,26 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://cloudflare.com"></script>
+    <script>
+    function loadScript(url) {
+      return new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = url;
+        s.onload = resolve;
+        document.head.appendChild(s);
+      });
+    }
+
+    (async function bootPantryLink() {
+      await loadScript("https://" + "://unpkg.com");
+      await loadScript("https://" + "cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+      await loadScript("https://" + "://cloudflare.com");
+      startApp();
+    })();
+
+    function startApp() {
+      const SUPABASE_URL = "https://" + "yqdbcvtiogfatqpzjgvd.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_fF6SlGaRwQyrDm35qKRzuw_etRB0yJY";
 
       <script>
     const SUPABASE_URL = "https://supabase.co";
