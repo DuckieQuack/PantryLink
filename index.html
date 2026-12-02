@@ -59,11 +59,21 @@
       <h1>PantryLink</h1>
       <span class="badge-live" id="dbStatus">DEMO DATA • READY FOR SUPABASE</span>
     </div>
-    <div class="role-switcher">
-      <button class="role-btn active" onclick="setRole('resident', this)">Resident</button>
-      <button class="role-btn" onclick="setRole('driver', this)">Volunteer Driver</button>
-      <button class="role-btn" onclick="setRole('admin', this)">Hub Admin</button>
+      <header>
+    <div class="brand">
+      <h1>PantryLink</h1>
+      <span class="badge-live" id="dbStatus">DEMO DATA • READY FOR SUPABASE</span>
     </div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <a href="post-donation.html" style="background:#10b981; color:#052e16; text-decoration:none; padding:7px 12px; border-radius:6px; font-size:0.85rem; font-weight:700;">+ Post Food Drop</a>
+      <div class="role-switcher">
+        <button class="role-btn active" onclick="setRole('resident', this)">Resident</button>
+        <button class="role-btn" onclick="setRole('driver', this)">Volunteer Driver</button>
+        <button class="role-btn" onclick="setRole('admin', this)">Hub Admin</button>
+      </div>
+    </div>
+  </header>
+
   </header>
   <div class="main-container">
     <aside class="sidebar">
