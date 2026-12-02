@@ -3,62 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PantryLink | Post Surplus Food Donation</title>
+  <title>PantryLink | Drop a Live 3rd-Party Food Pin</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --blue: #38bdf8;
-      --border: #334155;
-    }
+    :root { --bg: #0f172a; --panel: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --blue: #38bdf8; --border: #334155; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-    .topbar { width: 100%; max-width: 580px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .topbar h1 { font-size: 1.3rem; font-weight: 700; }
+    .topbar { width: 100%; max-width: 600px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .topbar h1 { font-size: 1.25rem; font-weight: 700; }
     .back-link { color: var(--blue); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
-    .card { width: 100%; max-width: 580px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-
-        .donor-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; background: var(--bg); padding: 5px; border-radius: 8px; border: 1px solid var(--border); }
-    .toggle-btn { background: transparent; color: var(--muted); border: none; padding: 9px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .card { width: 100%; max-width: 600px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .donor-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: var(--bg); padding: 5px; border-radius: 8px; border: 1px solid var(--border); }
+    .toggle-btn { background: transparent; color: var(--muted); border: none; padding: 8px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
     .toggle-btn.active { background: var(--accent); color: #052e16; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
-    input:focus, select:focus { outline: none; border-color: var(--blue); }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 8px; font-size: 0.9rem; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #e2e8f0; margin-bottom: 16px; }
+    #pinPickerMap { width: 100%; height: 210px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; z-index: 1; }
+    .coord-readout { font-size: 0.75rem; color: var(--blue); margin-top: 5px; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; color: #e2e8f0; margin-bottom: 14px; }
     .checkbox-row input { width: auto; }
     .submit-btn { width: 100%; background: var(--accent); color: #052e16; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
-    .submit-btn:hover { opacity: 0.92; }
-    .status-box { margin-top: 16px; padding: 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--accent); color: #6ee7b7; font-size: 0.85rem; display: none; }
+    .status-box { margin-top: 14px; padding: 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--accent); color: #6ee7b7; font-size: 0.85rem; display: none; }
   </style>
 </head>
-<body>
+
+  <body>
   <div class="topbar">
-    <h1>PantryLink • Post Food Drop</h1>
+    <h1>PantryLink • Drop a Live Food Pin</h1>
     <a href="index.html" class="back-link">← Back to Live Map</a>
   </div>
   <div class="card">
     <div class="donor-toggle">
-      <button type="button" class="toggle-btn active" onclick="setDonorType('commercial', this)">3rd-Party Business</button>
-      <button type="button" class="toggle-btn" onclick="setDonorType('resident', this)">Local Resident</button>
+      <button type="button" class="toggle-btn active" onclick="setDonorType('commercial_donor', this)">3rd-Party Business</button>
+      <button type="button" class="toggle-btn" onclick="setDonorType('community_dropbox', this)">Resident / Drop-Box</button>
     </div>
 
-        <form id="donationForm" onsubmit="submitDonation(event)">
+    <form id="donationForm" onsubmit="submitDonation(event)">
       <div class="field">
         <label id="nameLabel">Business / Store Name</label>
-        <input type="text" id="donorName" placeholder="e.g., Riverside Artisan Bakery" required />
+        <input type="text" id="donorName" placeholder="e.g., Oakdale Corner Bakery" required />
       </div>
       <div class="field" id="einField">
-        <label>Business EIN (Optional — for automated tax receipt)</label>
+        <label>Business EIN (Optional — for tax receipt)</label>
         <input type="text" id="donorEin" placeholder="e.g., 27-4491021" />
       </div>
       <div class="field">
-        <label>Pickup Address or Target Pantry Drop-Box</label>
-        <input type="text" id="pickupAddress" placeholder="e.g., 85 Washington St, Binghamton, NY" required />
+        <label>Street Address</label>
+        <input type="text" id="pickupAddress" placeholder="e.g., 120 Chenango St, Binghamton, NY" required />
+      </div>
+      <div class="field">
+        <label>Tap Map to Drop Exact Pin Location</label>
+        <div id="pinPickerMap"></div>
+        <div class="coord-readout" id="coordReadout">Selected Pin: 42.0987, -75.9180 (Tap anywhere on map to move)</div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -72,23 +70,13 @@
           </select>
         </div>
         <div class="field">
-          <label>Estimated Quantity & Unit</label>
-          <input type="text" id="quantity" placeholder="e.g., 25 Boxes or 80 lbs" required />
+          <label>Quantity & Unit</label>
+          <input type="text" id="quantity" placeholder="e.g., 15 Boxes" required />
         </div>
       </div>
       <div class="field">
         <label>Item Description</label>
-        <input type="text" id="itemName" placeholder="e.g., Unopened crates of apples, sourdough loaves" required />
-      </div>
-      <div class="row-2">
-        <div class="field">
-          <label>Pickup Window Opens</label>
-          <input type="datetime-local" id="windowStart" required />
-        </div>
-        <div class="field">
-          <label>Pickup Window Closes</label>
-          <input type="datetime-local" id="windowEnd" required />
-        </div>
+        <input type="text" id="itemName" placeholder="e.g., Fresh sourdough & pastries" required />
       </div>
       <label class="checkbox-row">
         <input type="checkbox" id="coldChain" />
@@ -98,57 +86,110 @@
         <input type="checkbox" required />
         I confirm items are commercially sealed or fresh uncut produce (no homemade prepared meals).
       </label>
-      <button type="submit" class="submit-btn">Broadcast Food Drop to PantryLink</button>
+      <button type="submit" class="submit-btn" id="submitBtn">Publish Live Pin & Food Drop</button>
     </form>
     <div class="status-box" id="statusBox"></div>
   </div>
 
-    <script src="https://jsdelivr.net"></script>
+      <script src="https://unpkg.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <script>
     const SUPABASE_URL = "https://supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_fF6SlGaRwQyrDm35qKRzuw_etRB0yJY";
 
     let donorType = "commercial";
+    let selectedLat = 42.0987;
+    let selectedLng = -75.9180;
+
+    // Initialize Pin-Drop Mini Map centered on Binghamton, NY
+    const pinMap = L.map("pinMap").setView([selectedLat, selectedLng], 14);
+    L.tileLayer("https://{s}://{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 19
+    }).addTo(pinMap);
+
+    let dropMarker = L.marker([selectedLat, selectedLng], { draggable: true }).addTo(pinMap);
+
+    function updateCoords(lat, lng) {
+      selectedLat = Number(lat.toFixed(6));
+      selectedLng = Number(lng.toFixed(6));
+      const label = document.getElementById("coordsLabel");
+      if (label) label.textContent = `Pinned: ${selectedLat}, ${selectedLng}`;
+    }
+
+    dropMarker.on("dragend", () => {
+      const pos = dropMarker.getLatLng();
+      updateCoords(pos.lat, pos.lng);
+    });
+
+    pinMap.on("click", (e) => {
+      dropMarker.setLatLng(e.latlng);
+      updateCoords(e.latlng.lat, e.latlng.lng);
+    });
 
     function setDonorType(type, btn) {
       donorType = type;
       document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      document.getElementById("nameLabel").textContent = type === "commercial" ? "Business / Store Name" : "Resident Name (Kept Private from Public Map)";
-      document.getElementById("einField").style.display = type === "commercial" ? "block" : "none";
+      document.getElementById("nameLabel").textContent =
+        type === "commercial" ? "Business / Store Name" : "Resident Name (Kept Private from Public Map)";
+      const einField = document.getElementById("einField");
+      if (einField) einField.style.display = type === "commercial" ? "block" : "none";
     }
 
     async function submitDonation(e) {
       e.preventDefault();
-      const payload = {
-        donorType,
-        donorName: document.getElementById("donorName").value,
-        ein: document.getElementById("donorEin").value,
-        address: document.getElementById("pickupAddress").value,
-        category: document.getElementById("category").value,
-        itemName: document.getElementById("itemName").value,
-        quantity: document.getElementById("quantity").value,
-        windowStart: document.getElementById("windowStart").value,
-        windowEnd: document.getElementById("windowEnd").value,
-        coldChain: document.getElementById("coldChain").checked
-      };
-
+      const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       const box = document.getElementById("statusBox");
-      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-        const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        await client.from("inventory_items").insert([{
-          org_id: "11111111-1111-1111-1111-111111111101",
-          category: payload.category,
-          item_name: `${payload.itemName} (${payload.quantity})`,
-          quantity: 1,
-          unit: "batch",
-          requires_cold_chain: payload.coldChain,
-          status: "available"
-        }]);
-        box.textContent = "✓ Live donation posted to Supabase! Volunteer drivers and nearby pantries have been notified.";
-      } else {
-        box.textContent = `✓ Demo Drop Logged: ${payload.itemName} (${payload.quantity}) from ${payload.donorName}. Connect Supabase keys to broadcast live!`;
+
+      const donorName = document.getElementById("donorName").value;
+      const ein = document.getElementById("donorEin") ? document.getElementById("donorEin").value : null;
+      const address = document.getElementById("pickupAddress").value;
+      const category = document.getElementById("category").value;
+      const itemName = document.getElementById("itemName").value;
+      const quantity = document.getElementById("quantity").value;
+      const coldChain = document.getElementById("coldChain").checked;
+
+      // 1. Insert new dynamic 3rd-party / drop-point pin into organizations
+      const { data: newOrg, error: orgErr } = await db
+        .from("organizations")
+        .insert([{
+          type: donorType === "commercial" ? "commercial_donor" : "community_dropbox",
+          name: donorType === "commercial" ? donorName : `Neighborhood Drop (${address})`,
+          ein_or_tax_id: ein,
+          address_line1: address,
+          city: "Binghamton",
+          state: "NY",
+          zip_code: "13905",
+          location: `SRID=4326;POINT(${selectedLng} ${selectedLat})`,
+          lat: selectedLat,
+          lng: selectedLng,
+          current_pin_status: "urgent_rescue",
+          requires_refrigeration_fleet: coldChain,
+          is_verified: true
+        }])
+        .select()
+        .single();
+
+      if (orgErr) {
+        box.textContent = "Error saving pin: " + orgErr.message;
+        box.style.display = "block";
+        return;
       }
+
+      // 2. Attach the donated food batch to that new map pin
+      await db.from("inventory_items").insert([{
+        org_id: newOrg.id,
+        source_org_id: newOrg.id,
+        category: category,
+        item_name: `${itemName} (${quantity})`,
+        quantity: 1,
+        unit: "batch",
+        requires_cold_chain: coldChain,
+        status: "available"
+      }]);
+
+      box.textContent = `✓ Live pin dropped at (${selectedLat}, ${selectedLng})! View it on the main map now.`;
       box.style.display = "block";
       document.getElementById("donationForm").reset();
     }
