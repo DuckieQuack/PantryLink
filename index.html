@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PantryLink | Community Food Rescue & Lineage Network</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; z-index: 1000; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; }
+    .badge-live { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #10b981; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .role-switcher { display: flex; background: var(--bg); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+    .role-btn { background: transparent; color: var(--muted); border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .role-btn.active { background: var(--accent); color: #0f172a; }
+
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 390px; max-width: 100%; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+    .filters { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip { background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; cursor: pointer; }
+    .filter-chip.active { border-color: var(--accent); color: var(--text); background: rgba(56, 189, 248, 0.12); }
+    .node-list { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .node-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; }
+    .node-card:hover { border-color: var(--accent); background: #162238; }
+    .node-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .node-title { font-weight: 700; font-size: 0.95rem; }
+    .node-type { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .type-regional_hub { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .type-church_pantry { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .type-commercial_donor { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .type-community_dropbox { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .lineage-tag { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; display: block; }
+    .stock-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .stock-pill { background: var(--panel); font-size: 0.75rem; padding: 3px 8px; border-radius: 5px; color: #e2e8f0; }
+    .action-btn { width: 100%; padding: 8px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer; background: var(--accent); color: #0f172a; }
+    .action-btn.claimed { background: #10b981; color: #064e3b; }
+    #map { flex: 1; height: 100%; z-index: 1; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: #052e16; padding: 12px 18px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none; z-index: 2000; }
+    @media (max-width: 768px) {
+      .main-container { flex-direction: column-reverse; }
+      .sidebar { width: 100%; height: 48%; border-right: none; border-top: 1px solid var(--border); }
+      #map { height: 52%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>PantryLink</h1>
+      <span class="badge-live" id="dbStatus">DEMO DATA • READY FOR SUPABASE</span>
+    </div>
+    <div class="role-switcher">
+      <button class="role-btn active" onclick="setRole('resident', this)">Resident</button>
+      <button class="role-btn" onclick="setRole('driver', this)">Volunteer Driver</button>
+      <button class="role-btn" onclick="setRole('admin', this)">Hub Admin</button>
+    </div>
+  </header>
+  <div class="main-container">
+    <aside class="sidebar">
+      <div class="filters">
+        <button class="filter-chip active" onclick="setFilter('all', this)">All Nodes</button>
+        <button class="filter-chip" onclick="setFilter('church_pantry', this)">Church Pantries</button>
+        <button class="filter-chip" onclick="setFilter('commercial_donor', this)">3rd-Party Donors</button>
+        <button class="filter-chip" onclick="setFilter('community_dropbox', this)">Drop-Boxes</button>
+      </div>
+      <div class="node-list" id="nodeList"></div>
+    </aside>
+    <div id="map"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com"></script>
+  <script src="https://jsdelivr.net"></script>
+
+    <script>
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+
+    const SAMPLE_NODES = [
+      { id: "hub-1", parent_id: null, lineage: "Root Regional Distribution Hub", type: "regional_hub", name: "Southern Tier Regional Hub", lat: 42.0998, lng: -75.9175, status: "open_stock", hours: "Mon–Sat • 8:00 AM – 6:00 PM", stock: ["420 lbs Produce", "180 Cartons Milk", "300 Canned Boxes"] },
+      { id: "church-1", parent_id: "hub-1", lineage: "Child of Southern Tier Regional Hub", type: "church_pantry", name: "Trinity Memorial Church Pantry", lat: 42.0992, lng: -75.9221, status: "open_stock", hours: "Today • Open until 5:30 PM", stock: ["Fresh Apples & Greens", "Artisan Bread", "Family Dry Goods"] },
+      { id: "church-2", parent_id: "hub-1", lineage: "Child of Southern Tier Regional Hub", type: "church_pantry", name: "East Side Grace Community Closet", lat: 42.1005, lng: -75.8980, status: "low_stock", hours: "Today • Open until 7:00 PM", stock: ["Canned Soups", "Pasta & Rice", "Baby Formula"] },
+      { id: "donor-1", parent_id: null, lineage: "Verified 3rd-Party Commercial Donor", type: "commercial_donor", name: "Riverside Artisan Bakery & Cafe", lat: 42.0975, lng: -75.9130, status: "urgent_rescue", hours: "Pickup Window: 6:00 PM – 7:30 PM", stock: ["45 Loaves Sourdough", "20 Pastry Trays"] },
+      { id: "donor-2", parent_id: null, lineage: "Verified 3rd-Party Commercial Donor", type: "commercial_donor", name: "Valley Fresh Grocers (3rd Party)", lat: 42.0890, lng: -75.9155, status: "urgent_rescue", hours: "Pickup Window: 4:00 PM – 6:30 PM", stock: ["12 Crates Dairy & Eggs", "8 Boxes Farm Produce"] },
+      { id: "box-1", parent_id: "church-1", lineage: "Satellite Drop-Box • Managed by Trinity Memorial", type: "community_dropbox", name: "West Side 24/7 Smart Blessing Box", lat: 42.0945, lng: -75.9340, status: "open_stock", hours: "24/7 Open Access • Resident & Pantry Stocked", stock: ["Shelf-Stable Meals", "Oatmeal & Peanut Butter", "Bottled Water"] }
+    ];
+
+    let nodes = [...SAMPLE_NODES];
+    let currentRole = "resident";
+    let currentFilter = "all";
+    let claimedIds = new Set();
+    let markers = [];
+    let lineageLines = [];
+
+    const map = L.map("map").setView([42.0975, -75.9155], 14);
+    L.tileLayer("https://{s}://{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 19
+    }).addTo(map);
+
+          function getPinColor(type, status) {
+      if (status === "urgent_rescue") return "#ef4444";
+      if (type === "regional_hub") return "#a855f7";
+      if (type === "church_pantry") return "#3b82f6";
+      if (type === "commercial_donor") return "#10b981";
+      return "#f59e0b";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3500);
+    }
+
+    function handleNodeAction(id) {
+      const node = nodes.find(n => n.id === id);
+      if (!node) return;
+      claimedIds.add(id);
+      if (currentRole === "resident") {
+        const code = "PL-" + Math.floor(1000 + Math.random() * 9000);
+        showToast(`Pickup Pass ${code} generated for ${node.name}!`);
+      } else if (currentRole === "driver") {
+        showToast(`Rescue route locked in for ${node.name}!`);
+      } else {
+        showToast(`Lineage audit & stock sync triggered for ${node.name}.`);
+      }
+      render();
+    }
+
+    function setRole(role, btn) {
+      currentRole = role;
+      document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function getActionButtonLabel(node) {
+      const isDone = claimedIds.has(node.id);
+      if (currentRole === "resident") return isDone ? "✓ Pickup Pass Reserved (Anonymous QR)" : "Reserve Pickup Slot / Request Delivery";
+      if (currentRole === "driver") return node.type === "commercial_donor" ? (isDone ? "✓ Rescue Claimed & En Route" : "Claim 3rd-Party Rescue Pickup") : (isDone ? "✓ Drop-Off Logged" : "Route Transfer to This Location");
+      return isDone ? "✓ Node Synced" : "Inspect Parent/Child Lineage & Stock";
+    }
+
+    function render() {
+      markers.forEach(m => map.removeLayer(m));
+      lineageLines.forEach(l => map.removeLayer(l));
+      markers = [];
+      lineageLines = [];
+
+      const listEl = document.getElementById("nodeList");
+      listEl.innerHTML = "";
+      const filtered = nodes.filter(n => currentFilter === "all" || n.type === currentFilter);
+
+      nodes.forEach(child => {
+        if (child.parent_id) {
+          const parent = nodes.find(p => p.id === child.parent_id);
+          if (parent) {
+            const line = L.polyline([[parent.lat, parent.lng], [child.lat, child.lng]], {
+              color: "#a855f7", weight: currentRole === "admin" ? 3 : 1.5, opacity: currentRole === "admin" ? 0.85 : 0.35, dashArray: "6, 6"
+            }).addTo(map);
+            lineageLines.push(line);
+          }
+        }
+      });
+
+      filtered.forEach(node => {
+        const color = getPinColor(node.type, node.status);
+        const marker = L.circleMarker([node.lat, node.lng], {
+          radius: node.type === "regional_hub" ? 11 : 9, fillColor: color, color: "#ffffff", weight: 2, opacity: 1, fillOpacity: 0.9
+        }).addTo(map);
+
+        marker.bindPopup(`<strong>${node.name}</strong><br/><small>${node.lineage}</small><br/><em>${node.hours}</em>`);
+        markers.push(marker);
+
+        const card = document.createElement("div");
+        card.className = "node-card";
+        card.onclick = (e) => { if (e.target.tagName !== "BUTTON") { map.setView([node.lat, node.lng], 15); marker.openPopup(); } };
+
+        const isDone = claimedIds.has(node.id);
+        card.innerHTML = `
+          <div class="node-header">
+            <span class="node-title">${node.name}</span>
+            <span class="node-type type-${node.type}">${node.type.replace("_", " ")}</span>
+          </div>
+          <span class="lineage-tag">↳ ${node.lineage} • ${node.hours}</span>
+          <div class="stock-pills">${node.stock.map(s => `<span class="stock-pill">${s}</span>`).join("")}</div>
+          <button class="action-btn ${isDone ? "claimed" : ""}" onclick="handleNodeAction('${node.id}')">${getActionButtonLabel(node)}</button>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
