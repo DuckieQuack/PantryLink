@@ -93,6 +93,7 @@
     const SUPABASE_URL = "https://" + "yqdbcvtiogfatqpzjgvd" + ".supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_fF6SlGaRwQyrDm35qKRzuw_etRB0yJY";
 
+
     const SAMPLE_NODES = [
       { id: "hub-1", parent_id: null, lineage: "Root Regional Distribution Hub", type: "regional_hub", name: "Southern Tier Regional Hub", lat: 42.0998, lng: -75.9175, status: "open_stock", hours: "Mon–Sat • 8:00 AM – 6:00 PM", stock: ["420 lbs Produce", "180 Cartons Milk", "300 Canned Boxes"] },
       { id: "church-1", parent_id: "hub-1", lineage: "Child of Southern Tier Regional Hub", type: "church_pantry", name: "Trinity Memorial Church Pantry", lat: 42.0992, lng: -75.9221, status: "open_stock", hours: "Today • Open until 5:30 PM", stock: ["Fresh Apples & Greens", "Artisan Bread", "Family Dry Goods"] },
@@ -288,19 +289,20 @@
       } catch (e) { console.warn("Supabase fallback active:", e); }
     }
 
-    (async function init() {
+        (async function init() {
       render();
       await loadScript("https://" + "unpkg.com" + "/leaflet@1.9.4/dist/leaflet.js");
       if (window.L) {
         map = L.map("map").setView([42.0975, -75.9155], 14);
-        const tileUrl = "https://" + "{s}.basemaps.cartocdn.com" + "/dark_all/{z}/{x}/{y}{r}.png";
-        L.tileLayer(tileUrl, { attribution: "&copy; OpenStreetMap &copy; CARTO", maxZoom: 19 }).addTo(map);
+        const tileUrl = "https://" + "{s}.tile.openstreetmap.org" + "/{z}/{x}/{y}.png";
+        L.tileLayer(tileUrl, { attribution: "&copy; OpenStreetMap contributors", maxZoom: 19 }).addTo(map);
         render();
       }
       await loadScript("https://" + "cdn.jsdelivr.net" + "/npm/@supabase/supabase-js@2");
-      await loadScript("https://" + "://cloudflare.com" + "/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
+      await loadScript("https://" + "cdnjs.cloudflare.com" + "/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
       loadLiveSupabaseData();
     })();
   </script>
 </body>
 </html>
+
