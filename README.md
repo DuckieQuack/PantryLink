@@ -2,7 +2,7 @@
 
 **PantryLink** is a community food rescue network and hierarchical inventory map connecting **churches, food pantries, private 3rd-party commercial donors, volunteer drivers, and local residents** in one unified platform.
 
-🌐 **Live Interactive Map:** [http://duckiequack.github.io/PantryLink/]([https://github.io](http://duckiequack.github.io/PantryLink/))
+🌐 **Live Interactive Map:** [http://duckiequack.github.io/PantryLink/](http://duckiequack.github.io/PantryLink/))
 
 
 ---
