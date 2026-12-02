@@ -206,12 +206,13 @@
       render();
     }
 
-    function getActionButtonLabel(node) {
-      const isDone = claimedIds.has(node.id);
+        function getActionButtonLabel(node) {
+      const isDone = claimedIds.has(node.id) || (node.type === "commercial_donor" && node.status !== "urgent_rescue");
       if (currentRole === "resident") return isDone ? "✓ Pickup Pass Reserved (Anonymous QR)" : "Reserve Pickup Slot / Request Delivery";
       if (currentRole === "driver") return node.type === "commercial_donor" ? (isDone ? "✓ Rescue Claimed & En Route" : "Claim 3rd-Party Rescue Pickup") : (isDone ? "✓ Drop-Off Logged" : "Route Transfer to This Location");
       return isDone ? "✓ Node Synced" : "Inspect Parent/Child Lineage & Stock";
     }
+
 
     function render() {
       markers.forEach(m => map.removeLayer(m));
