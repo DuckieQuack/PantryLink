@@ -212,10 +212,10 @@
         return;
       }
 
-      claimedIds.add(id);
-      showToast("Lineage audit & stock sync triggered for " + node.name + ".");
-      render();
+        openAdminModal(node);
+      return;
     }
+
 
     function setRole(role, btn) {
       currentRole = role;
@@ -318,6 +318,73 @@
         }
       } catch (e) { console.warn("Supabase fallback active:", e); }
     }
+    let activeAdminNodeId = null;
+
+    function openAdminModal(node) {
+      activeAdminNodeId = node.id;
+      document.getElementById("adminNodeTitle").textContent = node.name;
+
+      const parent = nodes.find(n => n.id === node.parent_id);
+      const children = nodes.filter(n => n.parent_id === node.id);
+      const parentText = parent ? "Parent Hub: " + parent.name : "Top-Level Root / Independent Node";
+      const childText = children.length > 0 ? "Child Units: " + children.map(c => c.name).join(", ") : "No child sub-units attached";
+      document.getElementById("adminLineageTree").innerHTML = "<strong>" + parentText + "</strong><br/>" + childText;
+
+      const select = document.getElementById("transferTargetSelect");
+      select.innerHTML = "";
+      nodes.filter(n => n.id !== node.id).forEach(target => {
+        const opt = document.createElement("option");
+        opt.value = target.id;
+        opt.textContent = target.name + " (" + target.type.replace("_", " ") + ")";
+        select.appendChild(opt);
+      });
+
+      document.getElementById("adminModal").style.display = "flex";
+    }
+
+    function closeAdminModal() { document.getElementById("adminModal").style.display = "none"; }
+
+    async function executeAdminTransfer() {
+      const targetId = document.getElementById("transferTargetSelect").value;
+      const itemText = document.getElementById("transferItemInput").value.trim();
+      if (!itemText || !targetId) return;
+
+      const targetNode = nodes.find(n => n.id === targetId);
+      const sourceNode = nodes.find(n => n.id === activeAdminNodeId);
+
+      if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        await db.from("inventory_items").insert([{
+          org_id: targetId,
+          source_org_id: activeAdminNodeId,
+          category: "hub_transfer",
+          item_name: itemText + " (from " + (sourceNode ? sourceNode.name : "Hub") + ")",
+          quantity: 1,
+          unit: "transfer",
+          status: "available"
+        }]);
+      }
+
+      if (targetNode) targetNode.stock.push(itemText);
+      document.getElementById("transferItemInput").value = "";
+      closeAdminModal();
+      showToast("✓ Stock transferred to " + (targetNode ? targetNode.name : "child pantry") + "!");
+      render();
+    }
+
+    function startRealtimeSync() {
+      if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      db.channel("pantrylink-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "organizations" }, () => { loadLiveSupabaseData(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "inventory_items" }, () => { loadLiveSupabaseData(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "transfers" }, () => { loadLiveSupabaseData(); })
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") {
+            document.getElementById("dbStatus").textContent = "LIVE REALTIME SYNC • ACTIVE";
+          }
+        });
+    }
 
         (async function init() {
       render();
@@ -331,6 +398,7 @@
       await loadScript("https://" + "cdn.jsdelivr.net" + "/npm/@supabase/supabase-js@2");
       await loadScript("https://" + "cdnjs.cloudflare.com" + "/ajax/libs/qrcodejs/1.0.0/qrcode.min.js");
       loadLiveSupabaseData();
+      startRealtimeSync();
     })();
   </script>
 </body>
