@@ -126,6 +126,15 @@
   <script>
     const SUPABASE_URL = "https://" + "yqdbcvtlogfatqpzjgvd" + ".supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_fF6SlGaRwQyrDm35qKRzuw_etRB0yJY";
+    let db = null;
+
+    function getDb() {
+      if (!db && window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+      return db;
+    }
+
 
 
     const SAMPLE_NODES = [
@@ -210,7 +219,9 @@
       }
 
       if (currentRole === "driver") {
-        const db = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+        const db = getDb();
+if (!db) return;
+
         const alreadyClaimed = claimedIds.has(id) || (node.type === "commercial_donor" && node.status !== "urgent_rescue");
 
         if (alreadyClaimed && !deliveredIds.has(id)) {
