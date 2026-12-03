@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PantryLink | Community Sponsors, Support & City Licensing</title>
+  <style>
+    :root { --bg: #0f172a; --panel: #1e293b; --text: #f8fafc; --muted: #94a3b8; --green: #10b981; --blue: #38bdf8; --purple: #a855f7; --border: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .back-link { color: var(--blue); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .hero { text-align: center; margin-bottom: 36px; }
+    .hero h1 { font-size: 1.85rem; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { border-color: var(--blue); }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .b-blue { background: rgba(56,189,248,0.15); color: var(--blue); }
+    .b-green { background: rgba(16,185,129,0.15); color: #34d399; }
+    .b-purple { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+    .price { font-size: 2rem; font-weight: 800; margin: 8px 0; }
+    .price span { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+    ul { padding-left: 18px; color: #cbd5e1; font-size: 0.85rem; margin: 12px 0 20px; }
+    li { margin-bottom: 6px; }
+    .btn { display: block; text-align: center; padding: 11px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.88rem; }
+    .btn-blue { background: var(--blue); color: #0f172a; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-purple { background: var(--purple); color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <strong>PantryLink • Partner & Support Hub</strong>
+      <a href="index.html" class="back-link">← Back to Live Map</a>
+    </div>
+
+    <div class="hero">
+      <h1>Keep Community Food Rescue 100% Free</h1>
+      <p>PantryLink never charges residents, churches, or local food donors. Local sponsors, community tips, and regional white-label deployments fund our servers and volunteer coordination.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge b-blue">Neighborhood Sponsor</span>
+          <h2>Local ZIP / Corridor Spot</h2>
+          <div class="price">$49 <span>/ month</span></div>
+          <ul>
+            <li>Featured sponsor card in the live map sidebar</li>
+            <li>Direct link to your local business or credit union</li>
+            <li>Ideal for Binghamton & Broome County businesses</li>
+          </ul>
+        </div>
+        <a href="YOUR_STRIPE_49_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-blue">Sponsor Neighborhood Map →</a>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <span class="badge b-green">Regional Partner</span>
+          <h2>Southern Tier Network Sponsor</h2>
+          <div class="price">$149 <span>/ month</span></div>
+          <ul>
+            <li>Top-priority sidebar & post-donation banner slot</li>
+            <li>Recognized as a founding hunger-relief partner</li>
+            <li>Direct link & custom community call-to-action</li>
+          </ul>
+        </div>
+        <a href="YOUR_STRIPE_149_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-green">Become Regional Partner →</a>
+      </div>
+
+            <div class="card" id="whitelabel">
+        <div>
+          <span class="badge b-purple">White-Label Setup</span>
+          <h2>Launch PantryLink in Your City</h2>
+          <div class="price">$299 <span>one-time</span></div>
+          <ul>
+            <li>Dedicated map centered on your city or county</li>
+            <li>Pre-loaded with your local churches & pantries</li>
+            <li>Custom domain setup + admin training session</li>
+          </ul>
+        </div>
+        <a href="YOUR_STRIPE_299_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Request City Deployment →</a>
+      </div>
+    </div>
+
+    <div class="card" id="support" style="text-align:center; max-width:620px; margin:0 auto;">
+      <div>
+        <span class="badge b-green">100% Voluntary</span>
+        <h2>Support Driver Fuel & Server Hosting</h2>
+        <p style="color:var(--muted); font-size:0.88rem; margin:10px 0 18px;">
+          Used PantryLink to find a pantry or donate surplus food? Pitch in any amount to help cover mapping, database hosting, and volunteer rescue coordination.
+        </p>
+      </div>
+      <a href="https://stripe.com" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="max-width:300px; margin:0 auto;">Contribute Any Amount →</a>
+    </div>
+  </div>
+</body>
+</html>
