@@ -115,9 +115,13 @@
         <button onclick="executeAdminTransfer()" style="width:100%; background:#a855f7; color:#ffffff; border:none; padding:9px; border-radius:6px; font-weight:700; cursor:pointer;">Dispatch Stock Transfer</button>
       </div>
 
-      <button onclick="closeAdminModal()" style="width:100%; background:#334155; color:#f8fafc; border:none; padding:9px; border-radius:8px; font-weight:600; cursor:pointer;">Close Inspector</button>
+            <div style="display:flex; gap:8px;">
+        <button onclick="deleteAdminNode()" style="flex:1; background:#ef4444; color:#ffffff; border:none; padding:9px; border-radius:8px; font-weight:700; cursor:pointer;">Delete / Remove Pin</button>
+        <button onclick="closeAdminModal()" style="flex:1; background:#334155; color:#f8fafc; border:none; padding:9px; border-radius:8px; font-weight:600; cursor:pointer;">Close Inspector</button>
+      </div>
     </div>
   </div>
+
 
   <script>
     const SUPABASE_URL = "https://" + "yqdbcvtlogfatqpzjgvd" + ".supabase.co";
@@ -169,6 +173,29 @@
     }
 
     function closeQrModal() { document.getElementById("qrModal").style.display = "none"; }
+
+        async function deleteAdminNode() {
+      if (!activeAdminNodeId) return;
+      const targetNode = nodes.find(n => n.id === activeAdminNodeId);
+      const nodeName = targetNode ? targetNode.name : "this pin";
+
+      if (!confirm("Remove '" + nodeName + "' and its inventory from PantryLink?")) return;
+
+      if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { error } = await db.from("organizations").delete().eq("id", activeAdminNodeId);
+        if (error) {
+          showToast("Error deleting pin: " + error.message);
+          return;
+        }
+      }
+
+      nodes = nodes.filter(n => n.id !== activeAdminNodeId);
+      closeAdminModal();
+      showToast("✓ Removed '" + nodeName + "' from the map.");
+      render();
+    }
+
 
     async function handleNodeAction(id) {
       const node = nodes.find(n => n.id === id);
