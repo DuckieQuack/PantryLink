@@ -95,9 +95,27 @@
       <span style="background:rgba(56,189,248,0.15); color:#38bdf8; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">ANONYMOUS RESIDENT PASS</span>
       <h2 id="qrLocationName" style="font-size:1.15rem; margin:12px 0 4px;">Pantry Pickup Pass</h2>
       <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:16px;">Show this code at check-in. No name or personal address is shared.</p>
-      <div id="qrcodeContainer" style="background:#ffffff; padding:14px; border-radius:10px; display:inline-block; margin-bottom:12px;"></div>
+            <div id="qrcodeContainer" style="background:#ffffff; padding:14px; border-radius:10px; display:inline-block; margin-bottom:12px;"></div>
       <div id="qrPassCode" style="font-family:monospace; font-size:1.25rem; font-weight:800; letter-spacing:2px; color:#34d399; margin-bottom:16px;">PL-0000</div>
       <button onclick="closeQrModal()" style="width:100%; background:#38bdf8; color:#0f172a; border:none; padding:10px; border-radius:8px; font-weight:700; cursor:pointer;">Done / Close Pass</button>
+    </div>
+  </div>
+
+  <!-- Admin Lineage & Stock Transfer Modal -->
+  <div id="adminModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.88); z-index:3000; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#1e293b; border:1px solid #a855f7; border-radius:14px; max-width:440px; width:100%; padding:24px; box-shadow:0 20px 40px rgba(0,0,0,0.5);">
+      <span style="background:rgba(168,85,247,0.2); color:#d8b4fe; font-size:0.72rem; font-weight:700; padding:3px 10px; border-radius:999px;">HUB ADMIN • LINEAGE & STOCK TRANSFER</span>
+      <h2 id="adminNodeTitle" style="font-size:1.15rem; margin:10px 0 4px;">Node Lineage</h2>
+      <p id="adminLineageTree" style="font-size:0.8rem; color:#94a3b8; margin-bottom:14px; line-height:1.5;"></p>
+
+      <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:14px; margin-bottom:14px;">
+        <label style="display:block; font-size:0.75rem; font-weight:700; color:#cbd5e1; margin-bottom:6px;">DISPATCH STOCK TO LINKED PANTRY / DROP-BOX</label>
+        <select id="transferTargetSelect" style="width:100%; background:#1e293b; color:#f8fafc; border:1px solid #334155; padding:8px; border-radius:6px; margin-bottom:10px; font-size:0.85rem;"></select>
+        <input type="text" id="transferItemInput" placeholder="e.g., 50 lbs Fresh Produce or 20 Meal Boxes" style="width:100%; background:#1e293b; color:#f8fafc; border:1px solid #334155; padding:8px; border-radius:6px; margin-bottom:10px; font-size:0.85rem;" />
+        <button onclick="executeAdminTransfer()" style="width:100%; background:#a855f7; color:#ffffff; border:none; padding:9px; border-radius:6px; font-weight:700; cursor:pointer;">Dispatch Stock Transfer</button>
+      </div>
+
+      <button onclick="closeAdminModal()" style="width:100%; background:#334155; color:#f8fafc; border:none; padding:9px; border-radius:8px; font-weight:600; cursor:pointer;">Close Inspector</button>
     </div>
   </div>
 
