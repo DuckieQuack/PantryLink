@@ -119,6 +119,9 @@
         <button onclick="executeAdminTransfer()" style="width:100%; background:#a855f7; color:#ffffff; border:none; padding:9px; border-radius:6px; font-weight:700; cursor:pointer;">Dispatch Stock Transfer</button>
       </div>
 
+        <button onclick="exportInventoryCSV()" style="width:100%; background:#10b981; color:#052e16; border:none; padding:9px; border-radius:8px; font-weight:700; cursor:pointer; margin-bottom:8px;">📊 Export Full Online Inventory (CSV)</button>
+
+      
             <div style="display:flex; gap:8px;">
         <button onclick="deleteAdminNode()" style="flex:1; background:#ef4444; color:#ffffff; border:none; padding:9px; border-radius:8px; font-weight:700; cursor:pointer;">Delete / Remove Pin</button>
         <button onclick="closeAdminModal()" style="flex:1; background:#334155; color:#f8fafc; border:none; padding:9px; border-radius:8px; font-weight:600; cursor:pointer;">Close Inspector</button>
@@ -391,6 +394,56 @@ if (!db) return;
     }
 
     function closeAdminModal() { document.getElementById("adminModal").style.display = "none"; }
+
+        async function exportInventoryCSV() {
+      showToast("Preparing online inventory spreadsheet...");
+      let rows = [["Location Name", "Node Type", "Address / Window", "Category", "Item Description", "Quantity", "Unit", "Status", "Last Updated"]];
+
+      if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data: items, error } = await db
+          .from("inventory_items")
+          .select("category, item_name, quantity, unit, status, updated_at, organizations(name, type, address_line1)");
+
+        if (!error && items && items.length > 0) {
+          items.forEach(item => {
+            const org = item.organizations || {};
+            rows.push([
+              org.name || "Unassigned Node",
+              org.type || "",
+              org.address_line1 || "",
+              item.category || "",
+              item.item_name || "",
+              item.quantity || 0,
+              item.unit || "",
+              item.status || "",
+              item.updated_at ? new Date(item.updated_at).toLocaleString() : ""
+            ]);
+          });
+        }
+      }
+
+      // Fallback to visible map nodes if database inventory table has no rows yet
+      if (rows.length === 1) {
+        nodes.forEach(n => {
+          n.stock.forEach(s => {
+            rows.push([n.name, n.type, n.hours, "general", s, 1, "batch", n.status, new Date().toLocaleString()]);
+          });
+        });
+      }
+
+      const csvContent = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "PantryLink_Inventory_" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("✓ Inventory CSV downloaded (" + (rows.length - 1) + " items)!");
+    }
+
 
     async function executeAdminTransfer() {
       const targetId = document.getElementById("transferTargetSelect").value;
