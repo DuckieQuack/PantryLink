@@ -140,7 +140,9 @@
       const quantity = document.getElementById("quantity").value;
       const coldChain = document.getElementById("coldChain").checked;
 
-      const { data: newOrg, error: orgErr } = await db
+      const creatorToken = "DEL-" + Math.floor(1000 + Math.random() * 9000);
+
+            const { data: newOrg, error: orgErr } = await db
         .from("organizations")
         .insert([{
           type: donorType === "commercial" ? "commercial_donor" : "community_dropbox",
@@ -155,7 +157,8 @@
           lng: selectedLng,
           current_pin_status: "urgent_rescue",
           requires_refrigeration_fleet: coldChain,
-          is_verified: true
+          is_verified: true,
+          creator_token: creatorToken
         }])
         .select()
         .single();
@@ -177,10 +180,15 @@
         status: "available"
       }]);
 
-      box.textContent = "✓ Live pin dropped at (" + selectedLat + ", " + selectedLng + ")! Click 'Back to Live Map' to see it.";
+      const savedTokens = JSON.parse(localStorage.getItem("pantrylink_tokens") || "{}");
+      savedTokens[newOrg.id] = creatorToken;
+      localStorage.setItem("pantrylink_tokens", JSON.stringify(savedTokens));
+
+      box.innerHTML = "✓ Live pin dropped at (" + selectedLat + ", " + selectedLng + ")!<br/><strong>Your Post Removal Code: <span style='font-family:monospace;font-size:1.05rem;color:#ffffff;'>" + creatorToken + "</span></strong> (Save this code if you ever want to delete this pin from another device.)";
       box.style.display = "block";
       document.getElementById("donationForm").reset();
     }
+
 
     function loadScript(src) {
       return new Promise((resolve) => {
