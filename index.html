@@ -121,6 +121,14 @@
         <button onclick="executeAdminTransfer()" style="width:100%; background:#a855f7; color:#ffffff; border:none; padding:9px; border-radius:6px; font-weight:700; cursor:pointer;">Dispatch Stock Transfer</button>
       </div>
 
+      <div id="pendingFlagsBox" style="display:none; background:rgba(239,68,68,0.1); border:1px solid #ef4444; border-radius:10px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:0.72rem; font-weight:800; color:#fca5a5; text-transform:uppercase; margin-bottom:6px;">⚠️ Pending Pin Removal Requests</div>
+        <div id="pendingFlagsList" style="display:flex; flex-direction:column; gap:8px; max-height:140px; overflow-y:auto;"></div>
+      </div>
+
+      <button onclick="exportInventoryCSV()" style="width:100%; background:#10b981; color:#052e16; border:none; padding:9px; border-radius:8px; font-weight:700; cursor:pointer; margin-bottom:8px;">📊 Export Full Online Inventory (CSV)</button>
+
+      
         <button onclick="exportInventoryCSV()" style="width:100%; background:#10b981; color:#052e16; border:none; padding:9px; border-radius:8px; font-weight:700; cursor:pointer; margin-bottom:8px;">📊 Export Full Online Inventory (CSV)</button>
         <button onclick="generate501c3Receipt()" style="width:100%; background:#38bdf8; color:#0f172a; border:none; padding:9px; border-radius:8px; font-weight:700; cursor:pointer; margin-bottom:8px;">🧾 Generate 501(c)(3) Donor Tax Receipt</button>
     
