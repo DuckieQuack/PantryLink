@@ -301,7 +301,7 @@ if (!db) return;
         if (isClaimed) return "📦 Mark Rescue Delivered (Proof of Drop-Off)";
         return node.type === "commercial_donor" ? "Claim 3rd-Party Rescue Pickup" : "Route Transfer to This Location";
       }
-      return isClaimed ? "✓ Node Synced" : "Inspect Parent/Child Lineage & Stock";
+        return "Details";
     }
 
     function render() {
