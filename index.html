@@ -188,7 +188,10 @@
       setTimeout(() => { t.style.display = "none"; }, 3500);
     }
 
+        let activeQrNodeId = null;
+
     function openQrModal(locationName, code, nodeId) {
+      activeQrNodeId = nodeId;
       document.getElementById("qrLocationName").textContent = locationName;
       document.getElementById("qrPassCode").textContent = code;
       const container = document.getElementById("qrcodeContainer");
@@ -200,6 +203,16 @@
     }
 
     function closeQrModal() { document.getElementById("qrModal").style.display = "none"; }
+
+    function releaseQrPass() {
+      if (activeQrNodeId) {
+        claimedIds.delete(activeQrNodeId);
+        activeQrNodeId = null;
+      }
+      closeQrModal();
+      showToast("✓ Pickup slot released.");
+      render();
+    }
 
         async function deleteAdminNode() {
       if (!activeAdminNodeId) return;
