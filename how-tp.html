@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works | PantryLink Binghamton Food Rescue Network</title>
+  <meta name="description" content="Learn how PantryLink connects Binghamton & Broome County residents, volunteer drivers, local churches, and commercial food donors in real time." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-hover: #162238;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    
+    /* Header */
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; }
+    .badge-live { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid var(--emerald); font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: #0f172a; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; }
+    .btn-green { background: var(--emerald); color: #052e16; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; }
+
+    /* Hero Section */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 32px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: 2.1rem; font-weight: 800; margin-bottom: 14px; line-height: 1.2; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto 24px; }
+
+    /* Container */
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px 60px; }
+
+    /* Role Cards Grid */
+    .section-title { font-size: 1.35rem; font-weight: 700; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .role-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .badge-resident { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    .badge-driver { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge-donor { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .badge-admin { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+    
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .steps li {
+      font-size: 0.88rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #e2e8f0;
+    }
+    .steps strong { color: var(--accent); }
+
+    /* Feature Breakdown */
+    .feature-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .feature-item h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 4px; }
+    .feature-item p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #0b1222;
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <h1>PantryLink</h1>
+      <span class="badge-live">BINGHAMTON &amp; BROOME COUNTY</span>
+    </a>
+    <div class="nav-actions">
+      <a href="post-donation.html" class="btn-green">+ Post Food Drop</a>
+      <a href="index.html" class="btn-primary">Open Live Map →</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">Community Logistics &amp; Food Rescue</span>
+    <h2>How PantryLink Works</h2>
+    <p>PantryLink connects local grocery stores, bakeries, churches, volunteer drivers, and neighbors on one real-time map—so surplus food reaches families before it spoils.</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="index.html" class="btn-primary" style="padding:11px 20px; font-size:0.95rem;">Launch Live Rescue Map →</a>
+      <a href="post-donation.html" class="btn-green" style="padding:11px 20px; font-size:0.95rem;">Donate Surplus Food</a>
+    </div>
+  </section>
+
+  <main class="container">
+    
+    <h2 class="section-title">1. Choose Your Role on the Live Map</h2>
+    <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">Use the role switcher at the top right of the main map to unlock tools built for your exact needs—no login required for basic community access.</p>
+
+    <div class="grid">
+      <!-- Resident -->
+      <div class="card">
+        <div>
+          <span class="role-badge badge-resident">Role 1: Resident</span>
+          <h3>Find Food &amp; Get a Private QR Pass</h3>
+          <p>Browse live stock at church pantries and community drop-boxes near you without sharing personal information.</p>
+          <ul class="steps">
+            <li><strong>Step 1:</strong> Search by food item, pantry name, or street—or filter by <em>Church Pantries</em> and <em>Drop-Boxes</em>.</li>
+            <li><strong>Step 2:</strong> Check live inventory pills on any location card to see what is currently in stock.</li>
+            <li><strong>Step 3:</strong> Click a location to generate an <strong>Anonymous QR Pickup Pass</strong>. Show it at check-in—no name or address required.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Volunteer Driver -->
+      <div class="card">
+        <div>
+          <span class="role-badge badge-driver">Role 2: Volunteer Driver</span>
+          <h3>Claim &amp; Deliver Surplus Rescues</h3>
+          <p>Help move urgent food donations from local stores and bakeries to neighborhood church pantries.</p>
+          <ul class="steps">
+            <li><strong>Step 1:</strong> Switch the top toggle to <strong>Volunteer Driver</strong> and look for <em>3rd-Party Donors</em> needing pickup.</li>
+            <li><strong>Step 2:</strong> Click <strong>Claim Rescue</strong> to lock in the 2-hour pickup window so another driver doesn't duplicate the trip.</li>
+            <li><strong>Step 3:</strong> Once dropped off at the hub or pantry, click again to <strong>Confirm Delivery</strong> and automatically update live stock.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hub Admin & Pantry Staff -->
+      <div class="card">
+        <div>
+          <span class="role-badge badge-admin">Role 3: Hub Admin</span>
+          <h3>Manage Lineage &amp; Tax Receipts</h3>
+          <p>Built for regional food hubs and church coordinators managing multi-site stock transfers and donor records.</p>
+          <ul class="steps">
+            <li><strong>Step 1:</strong> Switch to <strong>Hub Admin</strong> and click any node to inspect its Parent Hub and Child Church units.</li>
+            <li><strong>Step 2:</strong> Redistribute inventory between connected pantries using the built-in stock transfer tool.</li>
+            <li><strong>Step 3:</strong> Export full inventory to <strong>CSV</strong> or generate instant <strong>501(c)(3) Donor Tax Receipts</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">2. How Local Businesses &amp; Churches Post Food Drops</h2>
+    <div class="feature-box">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+        <div style="max-width:680px;">
+          <span class="role-badge badge-donor">For Grocery Stores, Bakeries &amp; Restaurants</span>
+          <h3 style="font-size:1.15rem; margin-bottom:6px;">Drop a Live Pin in Under 60 Seconds</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Have end-of-day baked goods, produce, or pallet surplus? Click <strong>+ Post Food Drop</strong> in the header, tap your location on the map, enter what's available, and your pin goes live immediately for volunteer drivers and nearby pantries.</p>
+        </div>
+        
