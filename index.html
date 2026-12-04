@@ -394,8 +394,13 @@ if (!db) return;
 
       document.getElementById("adminModal").style.display = "flex";
     }
-
+    
     function closeAdminModal() { document.getElementById("adminModal").style.display = "none"; }
+
+    // 1. Paste the new async function deleteAdminNode() { ... } here
+    // 2. Keep async function generate501c3Receipt() { ... } right below it
+    // 3. Make sure no old copy of deleteAdminNode() remains further down
+
 
         async function generate501c3Receipt() {
       if (!activeAdminNodeId) return;
