@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PantryLink | Civic Grants & 501(c)(3) Fiscal Sponsorship</title>
+  <style>
+    :root { --bg: #0f172a; --panel: #1e293b; --text: #f8fafc; --muted: #94a3b8; --green: #10b981; --blue: #38bdf8; --purple: #a855f7; --border: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .back-link { color: var(--blue); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .hero { text-align: center; margin-bottom: 28px; }
+    .hero h1 { font-size: 1.85rem; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 0.95rem; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .metric-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; }
+    .metric-val { font-size: 1.9rem; font-weight: 800; color: #34d399; }
+    .metric-lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-top: 4px; }
+    .section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .section h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--blue); }
+    .section p, .section li { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 8px; }
+    ul { padding-left: 20px; }
+    .cta-box { background: rgba(16,185,129,0.1); border: 1px solid var(--green); border-radius: 12px; padding: 22px; text-align: center; }
+    .btn { display: inline-block; background: var(--green); color: #052e16; padding: 11px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <strong>PantryLink • Civic Grants & Fiscal Sponsorship</strong>
+      <a href="index.html" class="back-link">← Back to Live Map</a>
+    </div>
+
+    <div class="hero">
+      <h1>Grant-Ready Community Food Rescue Infrastructure</h1>
+      <p>Built for Broome County & the Southern Tier by Wahull Holdings LLC. PantryLink connects regional distribution hubs, church pantries, and commercial grocers with zero cost to residents.</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-box">
+        <div class="metric-val" id="mNodes">6</div>
+        <div class="metric-lbl">Active Pantries, Hubs & Donors</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val" id="mItems">12+</div>
+        <div class="metric-lbl">Live Tracked Food Batches</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val" id="mRescues">100%</div>
+        <div class="metric-lbl">Free Resident QR Access</div>
+      </div>
+    </div>
+
+
+        <div class="section">
+      <h2>1. 501(c)(3) Fiscal Sponsorship Structure</h2>
+      <p>PantryLink is operated as a public-benefit civic technology platform by <strong>Wahull Holdings LLC</strong>. To receive tax-exempt foundation, municipal, or federal hunger-relief grants, PantryLink partners with registered <strong>501(c)(3) churches, food coalitions, or community foundations</strong> as Fiscal Sponsors:</p>
+      <ul>
+        <li><strong>Tax-Exempt Grant Administration:</strong> The 501(c)(3) partner applies for and receives grant funds on behalf of the local PantryLink network.</li>
+        <li><strong>Turnkey Technology Delivery:</strong> Wahull Holdings LLC provides cloud hosting, real-time map dispatch, resident QR passes, and monthly CSV audit exports under a standard technology services agreement.</li>
+        <li><strong>Zero Barrier to Entry:</strong> Participating churches and residents pay $0 in licensing fees.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Eligible Grant Categories & Compliance Capabilities</h2>
+      <ul>
+        <li><strong>Hunger Relief & Food Security Grants:</strong> Real-time inventory visibility across parent hubs and satellite church pantries prevents stockouts and duplicate trips.</li>
+        <li><strong>Food Waste & Methane Reduction Grants:</strong> Rapid 3rd-party commercial rescue alerts divert perishable bakery, produce, and dairy surplus from landfills.</li>
+        <li><strong>Audit-Ready Reporting:</strong> Built-in chain-of-custody logs, EIN donor tracking, and one-click CSV inventory exports satisfy state, county, and private foundation reporting standards.</li>
+        <li><strong>Dignity & Privacy Protection:</strong> Residents generate anonymous QR pickup passes without exposing personal names, home addresses, or sensitive data.</li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <h2 style="color:#f8fafc; margin-bottom:6px;">Partner as a 501(c)(3) Fiscal Sponsor or Grant Funder</h2>
+      <p style="font-size:0.88rem; color:#cbd5e1;">Reach out to request a custom Broome County / Southern Tier grant budget packet or schedule a live demo for your board.</p>
+      <a href="mailto:wahull.ent@://gmail.com" class="btn">Contact Wahull Holdings LLC →</a>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://" + "yqdbcvtlogfatqpzjgvd" + ".supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_fF6SlGaRwQyrDm35qKRzuw_etRB0yJY";
+
+    const s = document.createElement("script");
+    s.src = "https://" + "cdn.jsdelivr.net" + "/npm/@supabase/supabase-js@2";
+    s.onload = async () => {
+      try {
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { count: orgCount } = await db.from("organizations").select("*", { count: "exact", head: true });
+        const { count: itemCount } = await db.from("inventory_items").select("*", { count: "exact", head: true });
+        const { count: txCount } = await db.from("transfers").select("*", { count: "exact", head: true });
+        if (orgCount !== null && orgCount > 0) document.getElementById("mNodes").textContent = orgCount;
+        if (itemCount !== null && itemCount > 0) document.getElementById("mItems").textContent = itemCount;
+        if (txCount !== null && txCount > 0) document.getElementById("mRescues").textContent = txCount;
+      } catch (e) { console.warn(e); }
+    };
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>
